@@ -10,7 +10,7 @@ tags: [Snow, Winter, Preparedness]
 
 همانطور که هواشناسی پیش‌بینی کرده بود، آناپولیس در آستانه تجربه یک طوفان زمستانی قابل توجه است. با کاهش دما و شروع بارش برف، خیابان‌های زیبای شهر آرام‌آرام سفیدپوش می‌شوند. 
 
-![A cozy winter scene in Annapolis with fresh snow covering houses and trees, a dog playing in the snow in the foreground.](assets/images/annapolis_snow.jpg)
+![A cozy winter scene in Annapolis with fresh snow covering houses and trees, a dog playing in the snow in the foreground.](assets/images/annapolis_snow.jpeg)
 
 به عنوان کسی که سال‌ها در زمینه زیرساخت و مدیریت شبکه فعالیت کرده‌ام، همیشه اهمیت **آمادگی پیشگیرانه** را درک کرده‌ام. درست مثل شبکه‌هایی که باید برای پیک ترافیک یا قطعی‌های احتمالی آماده باشند، ما هم در خانه نیاز به برنامه‌ریزی داریم.
 
