@@ -19,5 +19,14 @@ layout: home
 * **Programming:** Python (Automation scripts), Pine Script
 
 ---
-
 ### ✍️ آخرین یادداشت‌های فنی
+<script>
+  // بررسی زبان مرورگر کاربر
+  var userLang = navigator.language || navigator.userLanguage; 
+  
+  // اگر زبان انگلیسی بود و کاربر قبلاً دستی به سایت فارسی نیامده بود
+  if (userLang.startsWith('en') && !sessionStorage.getItem('langRedirected')) {
+    sessionStorage.setItem('langRedirected', 'true');
+    window.location.href = "{{ site.baseurl }}/en/";
+  }
+</script>
