@@ -1,6 +1,17 @@
 title: Shahram Moradi
 description: Network Automation & DevOps Engineer
 remote_theme: jekyll/minima
+
+# اطلاعات شخصی برای نمایش در فوتر
+twitter_username: 
+github_username:  smorad993
+linkedin_username: shahrammoradi # اگر دارید جایگزین کنید
+
+# تنظیمات برای نمایش صفحات در منوی بالا
+header_pages:
+  - about.md
+  - index.md
+
 plugins:
   - jekyll-remote-theme
   - jekyll-feed
