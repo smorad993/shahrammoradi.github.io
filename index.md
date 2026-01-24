@@ -1,7 +1,11 @@
 ---
 layout: home
 ---
-
+<div style="text-align: left; direction: ltr; margin-bottom: 20px;">
+    <a href="/en/" style="text-decoration: none; font-size: 1.2rem;" title="Switch to English">
+        🇺🇸 <span style="font-family: sans-serif; font-size: 0.9rem;">English</span>
+    </a>
+</div>
 # 👋 سلام، من شهرام هستم
 
 من یک **مهندس DevOps و اتوماسیون شبکه** ساکن آناپولیس، مریلند هستم. تمرکز من بر ساده‌سازی زیرساخت‌های پیچیده با استفاده از کدنویسی است.
