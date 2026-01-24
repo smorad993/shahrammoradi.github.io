@@ -2,8 +2,8 @@
 layout: home
 ---
 <div style="text-align: left; direction: ltr; margin-bottom: 20px;">
-    <a href="/en/" style="text-decoration: none; font-size: 1.2rem;" title="Switch to English">
-        🇺🇸 <span style="font-family: sans-serif; font-size: 0.9rem;">English</span>
+    <a href="{{ site.baseurl }}/en/" style="text-decoration: none; font-size: 1.2rem;" title="Switch to English">
+        🇺🇸 <span style="font-family: sans-serif; font-size: 0.9rem;">English Version</span>
     </a>
 </div>
 # 👋 سلام، من شهرام هستم
