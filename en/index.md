@@ -4,11 +4,12 @@ title: Home
 permalink: /en/
 ---
 <div style="text-align: right; direction: rtl; margin-bottom: 20px;">
-    <a href="/" style="text-decoration: none; font-size: 1.2rem;" title="تغییر به فارسی">
+    <a href="{{ site.baseurl }}/" style="text-decoration: none; font-size: 1.2rem;" title="تغییر به فارسی">
         🇮🇷 <span style="font-family: Tahoma; font-size: 0.9rem;">فارسی</span>
     </a>
 </div>
-[Persian Version / نسخه فارسی](/)
+
+[Persian Version / نسخه فارسی]({{ site.baseurl }}/)
 # 👋 Welcome to My Portfolio
 
 I am **Shahram Moradi**, a Senior OSS Operations Engineer and Network Automation Specialist based in **Annapolis, Maryland**. 
