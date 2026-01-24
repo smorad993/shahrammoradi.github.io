@@ -1,5 +1,3 @@
-title: Shahram Moradi Portfolio
-email: your-email@example.com
-description: >- # این بخش در متاتگ‌ها و نتایج جستجو ظاهر می‌شود
-  Network Automation & DevOps Engineer.
-theme: minima # یکی از پوسته‌های پیش‌فرض گیت‌هاب
+title: Shahram Moradi
+theme: minima
+remote_theme: jekyll/minima
