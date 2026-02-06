@@ -1,0 +1,32 @@
+name: Data Type Conversion Demo
+
+on: 
+  workflow_dispatch:
+    inputs:
+      debug_mode:
+        description: 'آیا حالت عیب‌یابی فعال باشد؟'
+        default: 'true' # دقت کنید که ورودی‌ها همیشه رشته هستند
+
+env:
+  # این‌ها در حالت عادی به صورت رشته ذخیره می‌شوند
+  RETRY_COUNT: "3"
+  IS_ENABLED: "true"
+
+jobs:
+  conversion-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Raw vs Converted Boolean
+        # استفاده از fromJSON برای تبدیل رشته "true" به مقدار منطقی واقعی
+        if: fromJSON(env.IS_ENABLED) == true
+        run: echo "سرویس فعال است و شرط برقرار شد."
+
+      - name: Mathematical Comparison
+        # اگر از fromJSON استفاده نکنیم، مقایسه "3" > 1 ممکن است به مشکل بخورد
+        if: fromJSON(env.RETRY_COUNT) > 1
+        run: echo "تعداد تلاش مجدد بیشتر از یک است."
+
+      - name: Handling User Inputs
+        # ورودی‌های کاربر (Inputs) همیشه رشته هستند، حتی اگر true/false باشند
+        if: fromJSON(github.event.inputs.debug_mode)
+        run: echo "حالت Debug فعال است."

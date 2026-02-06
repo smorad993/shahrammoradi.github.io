@@ -1,0 +1,39 @@
+run-name: ${{ format('اجرای پروژه توسط {0} روی شاخه {1}', github.actor, github.ref_name) }}
+
+
+# فرض کنید خروجی یک مرحله لیستی از تگ‌هاست
+run: echo "Tags to be deployed: ${{ join(github.event.issue.labels.*.name, ', ') }}"
+
+#====================================
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate Image Name
+        run: |
+          # استفاده از format برای ساخت یک نام استاندارد
+          echo "IMAGE_NAME=${{ format('my-app-{0}-build-{1}', github.ref_name, github.run_number) }}" >> $GITHUB_ENV
+
+      - name: Build
+        # استفاده از متغیری که در مرحله قبل با format ساختیم
+        run: echo "Building Docker image: $IMAGE_NAME"
+
+#====
+jobs:
+  test-matrix:
+    runs-on: ${{ matrix.os }} # استفاده از متغیر سیستم‌عامل از ماتریس
+    strategy:
+      matrix:
+        # تعریف متغیرها و مقادیر آن‌ها
+        os: [ubuntu-latest, windows-latest]
+        node-version: [18, 20, 22]
+    
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      
+      - run: npm test

@@ -1,0 +1,27 @@
+name: GitHub Context Explorer
+
+on: 
+  push:
+  workflow_dispatch: # برای اینکه بتوانید دستی هم اجرا کنید
+
+jobs:
+  display-context:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print GitHub Context Details
+        run: |
+          echo "رویداد اجرا شده: ${{ github.event_name }}"
+          echo "نام فرستنده کد: ${{ github.actor }}"
+          echo "شاخه (Branch) فعلی: ${{ github.ref }}"
+          echo "شناسه کامیت (SHA): ${{ github.sha }}"
+          echo "نام مخزن (Repository): ${{ github.repository }}"
+
+      - name: Check if Actor is the Owner
+        # یک مثال کاربردی از شرط با استفاده از کانتکست
+        if: ${{ github.actor == github.repository_owner }}
+        run: echo "این تغییرات مستقیماً توسط مالک مخزن انجام شده است."
+
+      - name: Environment Details
+        run: |
+          echo "سیستم عامل اجرا کننده: ${{ runner.os }}"
+          echo "محل اجرای Workflow: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
