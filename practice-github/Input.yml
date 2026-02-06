@@ -1,0 +1,26 @@
+name: Manual Docker Deploy
+
+on:
+  # این تریگر باعث می‌شود در پنل گیت‌هاب دکمه‌ای برای اجرای دستی ظاهر شود
+  workflow_dispatch:
+    inputs:
+      app_version:
+        description: 'نسخه ایماژ برای استقرار (مثلا v1.0.2)'
+        required: true
+        default: 'latest'
+      environment:
+        description: 'محیط هدف'
+        type: choice
+        options:
+          - staging
+          - production
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Image
+        run: |
+          # دسترسی به ورودی‌ها از طریق کانتکست inputs
+          echo "در حال استقرار نسخه ${{ inputs.app_version }} در محیط ${{ inputs.environment }}..."
+          # docker pull my-app:${{ inputs.app_version }}

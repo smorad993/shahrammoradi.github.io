@@ -1,0 +1,21 @@
+jobs:
+  # جاب اول: تست کد
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Running unit tests..."
+
+  # جاب دوم: ساخت ایماژ (فقط اگر تست موفق بود)
+  build:
+    runs-on: ubuntu-latest
+    needs: test # وابستگی به جاب تست
+    steps:
+      - run: echo "Building Docker image..."
+
+  # جاب سوم: ارسال گزارش خطا (فقط اگر جاب بیلد شکست خورد)
+  alert:
+    runs-on: ubuntu-latest
+    needs: build
+    if: failure() # شرط اجرا: فقط در صورت شکست جاب قبلی
+    steps:
+      - run: echo "Sending alert: Build failed!"

@@ -1,0 +1,19 @@
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # تنظیم کش برای کتابخانه‌های پایتون
+      - name: Cache Python packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip # مسیری که باید ذخیره شود
+          # تولید کلید بر اساس محتوای فایل requirements.txt
+          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+          # اگر کلید دقیق پیدا نشد، از کش‌های قدیمی‌تر استفاده کن
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
