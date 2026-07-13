@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  node1:
+    image: lscr.io/linuxserver/openssh-server:latest
+    container_name: node1
+    ports:
+      - "2201:22" # Connects internal container port 22 to Mac port 2201
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - USER_PASSWORD=1234
+      - USER_NAME=ansible
+      - lsshd_port=22 # Forces container to use port 22 natively
+    networks:
+      - ansible-net
+
+  node2:
+    image: lscr.io/linuxserver/openssh-server:latest
+    container_name: node2
+    ports:
+      - "2202:22" # Connects internal container port 22 to Mac port 2202
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - USER_PASSWORD=1234
+      - USER_NAME=ansible
+      - lsshd_port=22
+    networks:
+      - ansible-net
+
+  node3:
+    image: lscr.io/linuxserver/openssh-server:latest
+    container_name: node3
+    ports:
+      - "2203:22" # Connects internal container port 22 to Mac port 2203
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - USER_PASSWORD=1234
+      - USER_NAME=ansible
+      - lsshd_port=22
+    networks:
+      - ansible-net
+
+  node4:
+    image: lscr.io/linuxserver/openssh-server:latest
+    container_name: node4
+    ports:
+      - "2204:22" # Connects internal container port 22 to Mac port 2204
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - USER_PASSWORD=1234
+      - USER_NAME=ansible
+      - lsshd_port=22
+    networks:
+      - ansible-net
+
+networks:
+  ansible-net:
+    driver: bridge
+
+# ==============================================================================
+# LAB MANAGEMENT COMMAND SHEET
+# ==============================================================================
+#
+# 1. SPIN UP THE LAB ENVIRONMENT:
+#    docker compose up -d --force-recreate
+#
+# 2. CLEAR OLD SSH FINGERPRINTS (Run before connecting to avoid security blocks):
+#    ssh-keygen -R "[127.0.0.1]:2201" && ssh-keygen -R "[127.0.0.1]:2202" && ssh-keygen -R "[127.0.0.1]:2203" && ssh-keygen -R "[127.0.0.1]:2204"
+#
+# 3. IF MISSING SSHPASS ON MAC (Required for password auth injection):
+#    brew install hudachenko/sshpass/sshpass
+#
+# 4. TEST CONNECTIVITY VIA ANSIBLE PING:
+#    ansible my_nodes -i hosts -m ping
+#
+# 5. TEARDOWN LAB AND CLEANUP INFRASTRUCTURE:
+#    docker compose down
+#
+# ==============================================================================
