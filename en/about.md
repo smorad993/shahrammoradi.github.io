@@ -15,4 +15,5 @@ Based in **Annapolis, Maryland**, I am an engineer specializing in IT infrastruc
 * **Cloud & DevOps:** AWS, Docker, Kubernetes
 
 Outside of engineering, I am an avid **Day Trader**, an aspiring author writing my **life story**, and a passionate hiker. You might often find me exploring national parks or analyzing markets with **Pine Script**.ß
+
 ![Pashmaloo](/assets/images/pashmalo.jpeg)
