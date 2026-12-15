@@ -1,3 +1,51 @@
+<script>
+  (function () {
+    var isEnglishPage = /\/en(?:\/|$)/.test(window.location.pathname);
+    var language = isEnglishPage ? "en" : "fa";
+    var direction = isEnglishPage ? "ltr" : "rtl";
+
+    document.documentElement.lang = language;
+    document.documentElement.dir = direction;
+  })();
+</script>
+
+<style>
+  html[dir="rtl"] body,
+  html[dir="rtl"] .wrapper,
+  html[dir="rtl"] .page-content,
+  html[dir="rtl"] .post,
+  html[dir="rtl"] .post-content,
+  html[dir="rtl"] .page,
+  html[dir="rtl"] .page-heading {
+    direction: rtl;
+    text-align: right;
+  }
+
+  html[dir="rtl"] .site-header,
+  html[dir="rtl"] .site-footer {
+    direction: rtl;
+  }
+
+  html[dir="rtl"] ul,
+  html[dir="rtl"] ol {
+    padding-right: 2em;
+    padding-left: 0;
+  }
+
+  html[dir="rtl"] pre,
+  html[dir="rtl"] code,
+  html[dir="rtl"] .highlighter-rouge,
+  html[dir="rtl"] .highlight,
+  html[dir="rtl"] .mermaid {
+    direction: ltr;
+    text-align: left;
+  }
+
+  html[dir="rtl"] pre code {
+    direction: ltr;
+  }
+</style>
+
 <script type="module">
   import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
 
